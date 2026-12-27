@@ -20,7 +20,9 @@ export function WorkScreen() {
   const [filter, setFilter] = useQueryState("filter", filterParser);
 
   const visible =
-    filter === "all" ? PROJECTS : PROJECTS.filter((p) => p.filter === filter);
+    filter === "all"
+      ? PROJECTS
+      : PROJECTS.filter((p) => p.filters.includes(filter));
 
   return (
     <main>

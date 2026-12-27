@@ -10,6 +10,11 @@ export const IMPACT_METRICS = [
     source: "Goodcall — Twilio decouple → 5+ enterprise sign-ups",
   },
   {
+    metric: "−58%",
+    desc: "monthly AWS run rate after a move to serverless",
+    source: "WeBuild — always-on containers → Lambda, S3 + CloudFront",
+  },
+  {
     metric: "+40%",
     desc: "engagement after a UX rebuild in Next.js",
     source: "Goodcall — Figma wireframes → TypeScript UI",
@@ -26,45 +31,96 @@ export const TECH_TAGS = [
   "Python",
   "Next.js",
   "NestJS",
+  "FastAPI",
   "PostgreSQL",
   "Prisma",
   "Redis",
   "AWS",
+  "Terraform",
   "Docker",
   "Cypress",
 ];
 
-export const PROJECTS = [
+export type ProjectCategory = "backend" | "frontend" | "cloud";
+
+export type Project = {
+  tag: string;
+  year: string;
+  title: string;
+  desc: string;
+  file: string;
+  recordId: string;
+  filters: readonly ProjectCategory[];
+  image: string;
+  imageAlt: string;
+};
+
+export const PROJECTS: readonly Project[] = [
+  {
+    tag: "SERVERLESS",
+    year: "2026",
+    title: "Same app, 58% smaller bill",
+    desc: "Moved WeBuild's property platform from always-on containers to Lambda, and its marketing site off a CMS and database to static pages.",
+    file: "001",
+    recordId: "webuild",
+    filters: ["backend", "cloud"],
+    image: "/webuild-solutions.png",
+    imageAlt: "WeBuild Solutions property management dashboard",
+  },
+  {
+    tag: "AI",
+    year: "2026",
+    title: "AI practice, instructor-approved",
+    desc: "Knowledge Box drafts practice material from The Knowledge House's curriculum. Nothing reaches a fellow until an instructor signs off.",
+    file: "002",
+    recordId: "718-digital-labs",
+    filters: ["backend", "frontend"],
+    image: "/knowledge-box.png",
+    imageAlt:
+      "Knowledge Box review screen with generated SQL practice problems awaiting instructor approval",
+  },
+  {
+    tag: "DATA",
+    year: "2026",
+    title: "Student progress, straight from SQL",
+    desc: "Dashboards that turn Canvas grades and attendance into KPIs, distributions, and fellow profiles at The Knowledge House.",
+    file: "003",
+    recordId: "718-digital-labs",
+    filters: ["backend", "frontend"],
+    image: "/fellow-progress.png",
+    imageAlt:
+      "Fellow Progress dashboard with GPA, attendance, and compliance charts, showing sample data",
+  },
+  {
+    tag: "SAAS",
+    year: "2026",
+    title: "One workspace per brand",
+    desc: "I founded PortalMe to give event businesses a themed public site, newsletters, and social posts in one place. Built solo, database to deploy.",
+    file: "004",
+    recordId: "portalme",
+    filters: ["backend", "frontend", "cloud"],
+    image: "/portalme.png",
+    imageAlt: "PortalMe homepage",
+  },
   {
     tag: "VOICE",
     year: "2025",
     title: "Provider-agnostic voice",
     desc: "Decoupled Goodcall from Twilio onto a multi-provider SIP layer — $100K in new revenue.",
-    file: "001",
+    file: "005",
     recordId: "goodcall",
-    filter: "backend",
+    filters: ["backend"],
     image: "/goodcall-technology.png",
     imageAlt: "Good Call Technologies homepage",
-  },
-  {
-    tag: "SCALE",
-    year: "2024",
-    title: "Schemas that survive clients",
-    desc: "Prisma models, RBAC, Redis caching, and Cypress coverage at WeBuild.",
-    file: "002",
-    recordId: "webuild",
-    filter: "backend",
-    image: "/webuild-solutions.png",
-    imageAlt: "WeBuild Solutions property management dashboard",
   },
   {
     tag: "GROWTH",
     year: "2024",
     title: "Campaign front end, rebuilt",
     desc: "Next.js rebuild to Figma specs at HiTide Capital — 34% surge in sign-ups.",
-    file: "003",
+    file: "006",
     recordId: "hitide",
-    filter: "frontend",
+    filters: ["frontend"],
     image: "/hitide.png",
     imageAlt: "HiTide Capital campaign homepage",
   },
@@ -74,7 +130,10 @@ export const FILTERS = [
   { label: "All", value: "all" },
   { label: "Database", value: "backend" },
   { label: "Frontend", value: "frontend" },
-] as const;
+  { label: "Cloud", value: "cloud" },
+] as const satisfies readonly {
+  label: string;
+  value: "all" | ProjectCategory;
+}[];
 
 export type ProjectFilter = (typeof FILTERS)[number]["value"];
-export type Project = (typeof PROJECTS)[number];

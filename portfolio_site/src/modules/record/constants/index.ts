@@ -3,6 +3,37 @@ export const CHIP_CLASS =
 
 export const JOBS = [
   {
+    id: "718-digital-labs",
+    company: "718 Digital Labs, The Knowledge House",
+    role: "Software Engineer (Apprentice)",
+    dates: "Aug 2026 – Present",
+    location: "Remote",
+    outcome: "AI + DATA",
+    isHeadline: true,
+    bullets: [
+      "Knowledge Box: contributed across the NestJS API and Next.js front end of a tool that generates practice material with Amazon Bedrock and holds it for instructor approval before it is sent over Slack.",
+      "Knowledge Box: built the first version of the single-use, hashed intake links and of the renderers that turn approved material into Markdown, notebook, and PDF files.",
+      "Knowledge Box: added scheduled solution release, bulk requests for admins, and retries for failed Slack sends.",
+      "Fellow Progress: extended the FastAPI and PostgreSQL roster endpoint with search, filters, and pagination, then connected it to the React dashboard.",
+      "Fellow Progress: built KPI and box-plot distribution views, rebuilt the fellow profile page to Figma specs, and added roll-call attendance to the Canvas data import.",
+    ],
+  },
+  {
+    id: "portalme",
+    company: "PortalMe",
+    role: "Technical Founder",
+    dates: "May 2026 – Present",
+    location: "Remote",
+    outcome: "SOLO BUILD",
+    isHeadline: true,
+    bullets: [
+      "Designed and built a multi-tenant platform where event businesses run a themed public site, events, newsletters, and social posts from one workspace, using Next.js, NestJS, Prisma, and PostgreSQL.",
+      "Integrated Stripe billing with plan-gated features, Eventbrite ticket-buyer sync, Resend email, and Descope authentication.",
+      "Added Redis caching and shared rate limiting, and hardened session handling and address validation.",
+      "Provisioned the AWS environment with Terraform and Terragrunt (ECS Fargate, RDS, ElastiCache) and automated deployments with GitHub Actions.",
+    ],
+  },
+  {
     id: "goodcall",
     company: "Goodcall Technology",
     role: "Software Engineer (Contract)",
@@ -22,9 +53,13 @@ export const JOBS = [
     role: "Software Engineer (Contract)",
     dates: "Sep 2024 – Present",
     location: "Remote",
-    outcome: "SCALE",
+    outcome: "−58% AWS",
     isHeadline: true,
     bullets: [
+      "Cut the combined AWS run rate for the app and marketing site by 58%. The app's share fell 40% after moving from always-on ECS containers and load balancers to Lambda, API Gateway, and a static front end on S3 and CloudFront.",
+      "Replaced in-process cron jobs with EventBridge, SQS, and Lambda, including automatic retries, and moved live updates from Socket.IO to API Gateway WebSockets.",
+      "Rebuilt the marketing site as static pages, retiring its CMS, database, and private network and reducing its hosting cost by 92%.",
+      "Wrote reusable Terraform modules for the serverless stack and set up GitHub Actions deployments that use short-lived AWS credentials.",
       "Architected robust data models using Prisma ORM and PostgreSQL, tailoring schema designs to meet diverse client use cases and ensure data integrity.",
       "Engineered end-to-end features, developing scalable backend services and responsive front-end components to fulfill all defined user stories.",
       "Implemented Role-Based Access Control (RBAC) principles to secure application layers and manage complex user permission levels.",
@@ -85,6 +120,7 @@ export const SKILLS = {
     "Next.js",
     "NestJS",
     "Node.js",
+    "FastAPI",
     "Flask",
     "Tailwind",
     "PostgreSQL",
@@ -92,7 +128,18 @@ export const SKILLS = {
     "Prisma",
     "Redis",
   ],
-  Tools: ["AWS", "Docker", "Git", "Postman", "Storybook", "Cypress", "Jupyter"],
+  Tools: [
+    "AWS",
+    "Terraform",
+    "Terragrunt",
+    "GitHub Actions",
+    "Docker",
+    "Git",
+    "Postman",
+    "Storybook",
+    "Cypress",
+    "Jupyter",
+  ],
 };
 
 export const EDUCATION = [
